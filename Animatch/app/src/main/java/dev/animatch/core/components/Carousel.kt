@@ -24,7 +24,7 @@ fun CarouselMatch(
 
     var selectedChip by remember { mutableStateOf("") }
 
-    val chips = listOf(
+    val chips = listOf<Pair<String, Int>>(
         Pair("Todos", R.drawable.ic_icon_stars),
         Pair("Viendo", R.drawable.ic_icon_view),
         Pair("Pendiente" , R.drawable.ic_icon_timer ),
@@ -40,10 +40,10 @@ fun CarouselMatch(
             contentPadding = PaddingValues(horizontal = 5.dp),
             horizontalArrangement = Arrangement.spacedBy(5.dp)
         ) {
-            items (chips){ (text, icon) ->
+            items (chips){ (text, iconRes) ->
                 ChipAssets(
                     text = text,
-                    icon = icon,
+                    icon = iconRes,
                     description = text,
                     selected = selectedChip == text,
                     onSelected = {selectedChip = text}
